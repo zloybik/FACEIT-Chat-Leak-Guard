@@ -1,0 +1,43 @@
+{
+  "manifest_version": 3,
+  "name": "FACEIT Chat Worker Leak Guard",
+  "version": "1.3.0",
+  "description": "Isolates FACEIT chat.worker.js into a per-tab Worker with 300MB RAM auto-recycle watchdog & CPU spin clamp while keeping Friends & Chat working.",
+  "permissions": [
+    "declarativeNetRequest",
+    "storage",
+    "tabs"
+  ],
+  "host_permissions": [
+    "https://*.faceit.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "declarative_net_request": {
+    "rule_resources": [
+      {
+        "id": "block_chat_worker",
+        "enabled": false,
+        "path": "rules.json"
+      }
+    ]
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://*.faceit.com/*"],
+      "js": ["bridge.js"],
+      "run_at": "document_start"
+    },
+    {
+      "matches": ["https://*.faceit.com/*"],
+      "js": ["inject.js"],
+      "run_at": "document_start",
+      "world": "MAIN"
+    }
+  ],
+  "action": {
+    "default_title": "FACEIT Chat Worker Leak Guard",
+    "default_popup": "popup.html"
+  }
+}
